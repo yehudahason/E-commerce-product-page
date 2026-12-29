@@ -1,25 +1,87 @@
-# E-commerce product page
+# Frontend Mentor - E-commerce product page solution
 
-A responsive sneaker product page built for the [Frontend Mentor](https://www.frontendmentor.io/) E-commerce product page challenge. The implementation uses the supplied design references and product photography.
+This is a solution to the [E-commerce product page challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/ecommerce-product-page-UPsZ9MJp6). It is a responsive, accessible sneaker product page built with React, TypeScript, Vite, and Tailwind CSS.
 
-## Features
+## Table of contents
 
-- Responsive desktop gallery and mobile image carousel
-- Thumbnail selection and an enlarged image lightbox with wraparound navigation (Left/Right Arrow, Home, and End)
-- Quantity controls, shopping cart, item removal, and calculated totals
-- Responsive mobile navigation
-- Keyboard support, visible focus indicators, accessible names, native modal dialogs, live cart announcements, and forced-colors support
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Accessibility](#accessibility)
+  - [Technical takeaways](#technical-takeaways)
+  - [Continued development](#continued-development)
+  - [AI collaboration](#ai-collaboration)
+- [Getting started](#getting-started)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Author](#author)
 
-The checkout button demonstrates the interaction without processing payments. The navigation links lead to the product section because this challenge is a single-page storefront. The cart is session-only and resets on page reload.
+## Overview
 
-## Built with
+### The challenge
 
+Users can:
+
+- View a responsive layout across desktop, tablet, and mobile screen sizes.
+- See hover and keyboard focus states for interactive elements.
+- Switch product images using thumbnails, carousel controls, or the keyboard.
+- Open an enlarged product image in a lightbox.
+- Select a quantity and add items to the shopping cart.
+- View the cart, calculate the total, and remove items.
+
+This is a single-page demonstration storefront. Checkout does not process payments, and cart contents reset when the page is reloaded.
+
+### Screenshot
+
+![Screenshot of the e-commerce product page](./screenshot.png)
+
+### Links
+
+- [Live site](https://yehudahason.github.io/E-commerce-product-page/)
+- [GitHub repository](https://github.com/yehudahason/E-commerce-product-page)
+- [Frontend Mentor challenge](https://www.frontendmentor.io/challenges/ecommerce-product-page-UPsZ9MJp6)
+
+## My process
+
+### Built with
+
+- Semantic HTML5
+- CSS Grid, Flexbox, custom properties, and a mobile-first layout
 - React 19
 - TypeScript
 - Vite
 - Tailwind CSS 4
 - Vitest and React Testing Library
-- Playwright and axe-core for browser-based checks
+- Playwright and axe-core
+- GitHub Actions and GitHub Pages
+
+### Accessibility
+
+- Semantic landmarks and a skip-to-content link.
+- Accessible names and visible focus indicators for interactive controls.
+- Native modal dialogs with focus containment and restoration.
+- Left and Right Arrow, Home, and End navigation for the gallery.
+- Escape to close the lightbox, mobile menu, and cart.
+- Live announcements for cart changes and image selection.
+- Support for forced-colors mode and screen reader navigation.
+
+### Technical takeaways
+
+- Shared React state keeps the selected quantity and cart totals consistent.
+- Integer-cent calculations avoid floating-point currency rounding issues.
+- Native dialogs simplify focus management and background interaction.
+- Component and browser tests cover both business logic and rendered behavior.
+
+### Continued development
+
+Future improvements could include persistent carts, a real checkout integration, self-hosted fonts, and manual testing with a wider range of assistive technologies.
+
+### AI collaboration
+
+ChatGPT assisted with implementation, design matching, accessibility improvements, test development, debugging, and GitHub Actions configuration.
 
 ## Getting started
 
@@ -30,46 +92,29 @@ npm ci
 npm run dev
 ```
 
-Create a production build with `npm run build` and inspect it with `npm run preview`.
+For a production build:
+
+```bash
+npm run build
+npm run preview
+```
 
 ## Testing
 
 ```bash
-npm test                       # Unit and component tests
-npm run check                  # Type checking, production build and unit tests
+npm test                       # Vitest unit and component tests
+npm run check                  # Type checking, build, and unit tests
 npx playwright install chromium
-npm run test:browser           # Responsive layouts, keyboard interactions, and axe
+npm run test:browser           # Browser, layout, keyboard, and axe tests
 ```
 
-The browser suite requires permission to launch Chromium and run a local HTTP server. The GitHub Actions validation workflow installs Chromium and executes both test suites.
+The browser suite requires permission to launch Chromium and start a local HTTP server. Automated accessibility tests supplement, but do not replace, manual keyboard and screen reader testing.
 
-The design uses Kumbh Sans from Google Fonts, with a system sans-serif fallback if the font cannot load. Browser-based layout tests should be run with the font available for the most accurate visual comparison. Automated accessibility checks complement, but do not replace, manual screen reader and keyboard testing.
-
-## Project structure
-
-```text
-src/
-  components/     Header, cart, gallery, modal and product controls
-  App.tsx         Product page and shared cart state
-  product.ts      Product data, image navigation and price helpers
-  styles.css      Theme tokens, layout and responsive styles
-  *.test.*        Unit and component tests
-public/images/    Original product photography and icons
-tests/browser/    Browser-based interaction, layout and accessibility tests
-design/           Supplied reference designs
-```
-
-The Vite build uses relative asset URLs, so the generated `dist/` can be hosted at the root of a site or on a GitHub Pages project path.
+The design uses Kumbh Sans from Google Fonts, with a system sans-serif fallback.
 
 ## Deployment
 
-GitHub Actions automatically validates the app and publishes the production build to GitHub Pages on pushes to `main` once Pages is enabled.
-
-1. Open the repository's **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Push to `main` (or run the workflow manually from the **Actions** tab).
-
-Pull requests and other branches run validation without deploying. Failed tests prevent deployment.
+GitHub Actions validates the project and automatically deploys the production build to GitHub Pages on pushes to `main`, provided GitHub Pages is configured to use GitHub Actions as its source. Failed tests prevent deployment.
 
 ## Author
 
