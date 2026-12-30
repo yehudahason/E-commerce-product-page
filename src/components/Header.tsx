@@ -17,6 +17,7 @@ export function Header({ cartQuantity, onRemove }: {
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const [checkoutNotice, setCheckoutNotice] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const cartRef = useRef<HTMLElement>(null);
@@ -91,8 +92,21 @@ export function Header({ cartQuantity, onRemove }: {
             )}
           </section>
         </div>
-        <img className="avatar" src={asset('image-avatar.png')} alt="Profile avatar" width="50" height="50" />
+        <button type="button" className="avatar-button" aria-label="Account" aria-haspopup="dialog" onClick={(event) => {
+          event.currentTarget.focus();
+          setCartOpen(false);
+          setAccountOpen(true);
+        }}>
+          <img className="avatar" src={asset('image-avatar.png')} alt="" width="50" height="50" />
+        </button>
       </div>
+      {accountOpen && <Modal label="Account" className="account-dialog" describedBy="account-description" onDismiss={() => setAccountOpen(false)}>
+        <div className="account-dialog-content">
+          <h2>Account</h2>
+          <p id="account-description">You are shopping as a guest. Accounts are not available in this demo store.</p>
+          <button type="button" className="primary-button" data-initial-focus onClick={() => setAccountOpen(false)}>Close</button>
+        </div>
+      </Modal>}
       {menuOpen && <Modal label="Navigation menu" className="menu-dialog" onDismiss={closeMenu}>
         <div className="menu-inner">
           <button type="button" className="menu-close icon-button" aria-label="Close menu" data-initial-focus onClick={closeMenu}><Icon name="close" /></button>

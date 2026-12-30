@@ -15,6 +15,7 @@
   color: var(--color-ink);
   background: white;
   font-synthesis: none;
+  scrollbar-gutter: stable;
 }
 body { margin: 0; min-width: 0; }
 body:has(dialog[open]) { overflow: hidden; }
@@ -44,7 +45,9 @@ button:focus-visible, a:focus-visible, [tabindex="-1"]:focus-visible {
 .mobile-menu-trigger svg { width: 16px; height: 15px; }
 .desktop-nav { display: none; }
 .header-actions { gap: 12px; }
+.avatar-button { display: grid; place-items: center; min-height: 44px; border-radius: 50%; }
 .avatar { width: 24px; height: 24px; border-radius: 50%; }
+.avatar-button:hover .avatar { box-shadow: 0 0 0 2px var(--color-orange); }
 .cart-trigger { position: relative; color: var(--color-muted); }
 .cart-trigger:hover, .cart-trigger[aria-expanded="true"] { color: var(--color-ink); }
 .cart-badge {
@@ -107,18 +110,28 @@ button:focus-visible, a:focus-visible, [tabindex="-1"]:focus-visible {
 .primary-button:hover { background: var(--color-orange-hover); }
 .add-button { box-shadow: 0 20px 28px -10px #ff7d1a55; }
 .add-button svg { width: 18px; height: 18px; }
-.purchase-notice { margin-top: 12px; color: var(--color-muted); font-size: .875rem; line-height: 1.4; }
+.purchase-notice { margin-top: 12px; color: var(--color-muted); font-size: .875rem; line-height: 1.4; scroll-margin-bottom: 8px; }
 .purchase-notice:empty { margin: 0; }
 .attribution { text-align: center; color: var(--color-muted); font-size: .75rem; padding: 1rem; }
 .attribution a { text-decoration: underline; color: var(--color-ink); }
 dialog::backdrop { background: rgb(0 0 0 / 75%); }
+.account-dialog { margin: auto; width: min(360px, calc(100% - 32px)); max-height: calc(100dvh - 32px); border-radius: 10px; background: white; color: var(--color-ink); }
+.account-dialog-content { display: grid; gap: 16px; padding: 24px; }
+.account-dialog h2 { font-size: 20px; font-weight: 700; }
+.account-dialog p { color: var(--color-muted); }
 .menu-dialog { margin: 0; padding: 0; width: min(250px, 85vw); height: 100%; max-height: 100%; max-width: none; background: white; color: var(--color-ink); }
 .menu-inner { min-height: 100%; padding: 12px 24px 32px; }
 .menu-close { margin-left: -14px; color: var(--color-muted); }
 .menu-close svg { width: 14px; height: 15px; }
 .menu-dialog .nav-list { display: grid; gap: 12px; margin-top: 24px; font-size: 18px; font-weight: 700; }
 .menu-dialog .nav-list a { display: flex; align-items: center; min-height: 34px; }
-.lightbox { background: transparent; color: white; margin: auto; padding: 12px 28px; width: min(606px, 100%); max-width: 100%; max-height: 100dvh; overflow-y: auto; }
+.lightbox {
+  background: transparent; color: white; margin: auto; padding: 12px 28px;
+  /* The square image and thumbnail row scale together; reserve height for
+     controls and spacing, with scrolling as a fallback on very short screens. */
+  width: min(606px, 100%, max(280px, calc(80dvh - 40px)));
+  max-width: 100%; max-height: 100dvh; overflow-y: auto;
+}
 .lightbox-content { display: grid; gap: 20px; }
 .lightbox-close { justify-self: end; color: white; min-width: 44px; min-height: 30px; margin-right: -12px; }
 .lightbox-close:hover { color: var(--color-orange); }
@@ -150,7 +163,7 @@ dialog::backdrop { background: rgb(0 0 0 / 75%); }
   .product-layout { max-width: 1015px; width: calc(100% - 80px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 8.68vw, 125px); align-items: center; padding-top: 90px; padding-bottom: 80px; }
   .hero-image-button { border-radius: 15px; overflow: hidden; }
   .hero-image { width: 100%; height: auto; aspect-ratio: 1; }
-  .gallery .thumbnails { display: grid; gap: clamp(12px, 2vw, 27px); margin: 30px -2px 0; }
+  .gallery > .thumbnails { display: grid; gap: clamp(12px, 2vw, 27px); margin: 30px -2px 0; }
   .product-information { padding: 0; transform: translateY(-7px); }
   .product-details h1 { margin-top: 18px; font-size: clamp(30px, 3.06vw, 44px); line-height: 1.09; letter-spacing: -.5px; }
   .description { margin-top: 34px; }
@@ -174,5 +187,6 @@ dialog::backdrop { background: rgb(0 0 0 / 75%); }
   .primary-button, .quantity, .gallery-arrow, .cart-panel, .cart-badge, .discount, .thumbnail { border: 1px solid ButtonText; }
   .thumbnail[aria-pressed="true"] { border: 3px solid Highlight; }
   .thumbnail[aria-pressed="true"] img { opacity: 1; }
+  .avatar-button:hover .avatar { outline: 2px solid Highlight; }
   button:focus-visible, a:focus-visible, [tabindex="-1"]:focus-visible { outline-color: Highlight; }
 }

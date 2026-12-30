@@ -31,8 +31,9 @@ Users can:
 - Open an enlarged product image in a lightbox.
 - Select a quantity and add items to the shopping cart.
 - View the cart, calculate the total, and remove items.
+- Open an accessible guest-account dialog from the avatar.
 
-This is a single-page demonstration storefront. Checkout does not process payments, and cart contents reset when the page is reloaded.
+This is a single-page demonstration storefront. Accounts and payment processing are not implemented, and cart contents reset when the page is reloaded.
 
 ### Screenshot
 
@@ -65,7 +66,8 @@ This is a single-page demonstration storefront. Checkout does not process paymen
 - Native modal dialogs with focus containment and restoration.
 - Left and Right Arrow, Home, and End navigation for the gallery.
 - Escape to close the lightbox, mobile menu, and cart.
-- Live announcements for cart changes and image selection.
+- Visible purchase feedback with live announcements for cart changes and image selection.
+- A lightbox that adapts to short viewports, with stable scrollbar spacing when dialogs open.
 - Support for forced-colors mode and screen reader navigation.
 
 ### Technical takeaways

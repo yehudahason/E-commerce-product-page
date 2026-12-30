@@ -12,7 +12,7 @@ async function audit(container: HTMLElement) {
   expect(result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) }))).toEqual([]);
 }
 
-it('has no detectable structural accessibility violations in the product, cart, or gallery', async () => {
+it('has no detectable structural accessibility violations in the product, cart, gallery, or account', async () => {
   const { container } = render(<App />);
   await audit(container);
   fireEvent.click(screen.getByRole('button', { name: 'Increase quantity' }));
@@ -21,5 +21,8 @@ it('has no detectable structural accessibility violations in the product, cart, 
   await audit(container);
   fireEvent.keyDown(document, { key: 'Escape' });
   fireEvent.click(screen.getByRole('button', { name: /Enlarge image 1/ }));
+  await audit(container);
+  fireEvent.click(screen.getByRole('button', { name: 'Close gallery' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Account' }));
   await audit(container);
 });

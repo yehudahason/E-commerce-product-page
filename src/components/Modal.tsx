@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef, type ReactNode, type KeyboardEvent } from 'react';
 
 /** A native modal makes everything outside it inert and traps sequential focus. */
-export function Modal({ label, className, onDismiss, onKeyDown, children }: {
+export function Modal({ label, className, describedBy, onDismiss, onKeyDown, children }: {
   label: string;
   className: string;
+  describedBy?: string;
   onDismiss: () => void;
   onKeyDown?: (event: KeyboardEvent<HTMLDialogElement>) => void;
   children: ReactNode;
@@ -23,7 +24,7 @@ export function Modal({ label, className, onDismiss, onKeyDown, children }: {
   }, []);
 
   return (
-    <dialog ref={ref} aria-modal="true" aria-label={label} className={className}
+    <dialog ref={ref} aria-modal="true" aria-label={label} aria-describedby={describedBy} className={className}
       onCancel={(event) => { event.preventDefault(); onDismiss(); }}
       onClick={(event) => { if (event.target === event.currentTarget) onDismiss(); }}
       onKeyDown={(event) => {

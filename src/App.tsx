@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { clampQuantity, maxQuantity } from "./product";
 import { Gallery } from "./components/Gallery";
 import { Header } from "./components/Header";
@@ -7,28 +7,31 @@ import { ProductDetails } from "./components/ProductDetails";
 export default function App() {
   const [quantity, setQuantity] = useState(0);
   const [cartQuantity, setCartQuantity] = useState(0);
-  const [notice, setNotice] = useState("");
+  const [removalNotice, setRemovalNotice] = useState("");
   const [visibleNotice, setVisibleNotice] = useState("");
+  const purchaseNoticeRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const notice = purchaseNoticeRef.current;
+    // If the purchase button was at the bottom of the screen, reveal its
+    // feedback without moving keyboard focus away from the button.
+    if (visibleNotice && notice && notice.getBoundingClientRect().bottom > window.innerHeight) {
+      notice.scrollIntoView({ block: "nearest" });
+    }
+  }, [visibleNotice]);
 
   function addToCart() {
+    setRemovalNotice("");
     if (quantity === 0) {
-      setNotice("");
       setVisibleNotice("Select a quantity before adding to your cart.");
       return;
     }
     const next = clampQuantity(cartQuantity + quantity);
     const added = next - cartQuantity;
     setCartQuantity(next);
-    setNotice(
-      added > 0
-        ? `Added ${added} ${added === 1 ? "item" : "items"}. Cart now contains ${next}.`
-        : "",
-    );
-    setVisibleNotice(
-      next === maxQuantity && added < quantity
-        ? `Your cart can contain up to ${maxQuantity} items.`
-        : "",
-    );
+    const success = `Added ${added} ${added === 1 ? "item" : "items"}. Cart now contains ${next}.`;
+    const limit = `Your cart can contain up to ${maxQuantity} items.`;
+    setVisibleNotice(added === 0 ? limit : added < quantity ? `${success} ${limit}` : success);
   }
 
   return (
@@ -41,7 +44,7 @@ export default function App() {
           cartQuantity={cartQuantity}
           onRemove={() => {
             setCartQuantity(0);
-            setNotice("Item removed. Your cart is empty.");
+            setRemovalNotice("Item removed. Your cart is empty.");
             setVisibleNotice("");
           }}
         />
@@ -56,13 +59,13 @@ export default function App() {
               }}
               onAdd={addToCart}
             />
-            <p className="purchase-notice" role="status">
+            <p ref={purchaseNoticeRef} className="purchase-notice" role="status">
               {visibleNotice}
             </p>
           </div>
         </main>
         <p className="sr-only" role="status">
-          {notice}
+          {removalNotice}
         </p>
       </div>
       <footer className="attribution">

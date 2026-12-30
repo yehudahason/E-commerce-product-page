@@ -31,9 +31,11 @@ describe('product purchase', () => {
     click('Increase quantity');
     click('Add to cart');
     expect(button('Cart, 2 items')).toBeInTheDocument();
+    expect(screen.getByText('Added 2 items. Cart now contains 2.')).toHaveClass('purchase-notice');
     click('Decrease quantity');
     click('Add to cart');
-    expect(screen.getByText('Added 1 item. Cart now contains 3.')).toBeInTheDocument();
+    expect(screen.getByText('Added 1 item. Cart now contains 3.')).toHaveClass('purchase-notice');
+    expect(screen.getAllByRole('status').filter((status) => status.textContent === 'Added 1 item. Cart now contains 3.')).toHaveLength(1);
     click('Cart, 3 items');
     const cart = screen.getByRole('region', { name: 'Cart' });
     expect(within(cart).getByText('$375.00')).toBeInTheDocument();
@@ -82,6 +84,19 @@ describe('product purchase', () => {
     click('Add to cart');
     expect(button('Cart, 99 items')).toBeInTheDocument();
     expect(screen.getByText('Your cart can contain up to 99 items.')).toBeInTheDocument();
+  });
+
+  it('reports both the successful partial addition and the cart limit in one status', () => {
+    render(<App />);
+    for (let i = 0; i < 98; i++) click('Increase quantity');
+    click('Add to cart');
+    click('Add to cart');
+    const message = 'Added 1 item. Cart now contains 99. Your cart can contain up to 99 items.';
+    expect(screen.getByText(message)).toHaveClass('purchase-notice');
+    expect(screen.getAllByRole('status').filter((status) => status.textContent === message)).toHaveLength(1);
+    expect(button('Cart, 99 items')).toBeInTheDocument();
+    click('Add to cart');
+    expect(screen.getByText('Your cart can contain up to 99 items.')).toHaveClass('purchase-notice');
   });
 });
 
@@ -163,5 +178,18 @@ describe('product gallery and navigation', () => {
     fireEvent.click(within(menu).getByRole('button', { name: 'Close menu' }));
     expect(screen.queryByRole('dialog', { name: 'Navigation menu' })).not.toBeInTheDocument();
     expect(button('Open menu')).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('opens an accessible account dialog that explains guest shopping', () => {
+    render(<App />);
+    const account = button('Account');
+    expect(account).toHaveAttribute('aria-haspopup', 'dialog');
+    click('Account');
+    const dialog = screen.getByRole('dialog', { name: 'Account' });
+    expect(dialog).toHaveAccessibleDescription(/shopping as a guest/);
+    const close = within(dialog).getByRole('button', { name: 'Close' });
+    expect(close).toHaveFocus();
+    fireEvent.click(close);
+    expect(screen.queryByRole('dialog', { name: 'Account' })).not.toBeInTheDocument();
   });
 });
